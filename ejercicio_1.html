@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px;
+        }
+        
+        h1, h2 {
+            text-align: center;
+        }
+        
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    Definir una función que determine si la cadena de texto que se le pasa como parámetro es un palíndromo, es decir, si se lee de la misma forma desde la izquierda y desde la derecha. Ejemplo de palíndromo complejo: "La ruta nos aportó otro paso natural". (25 ptos)
+
+    <button onclick="window.location.href='index.html'">Volver al menú</button>
+
+    <input type="text" id="cadenaTexto" placeholder="Ingresa una cadena de texto">
+    <button onclick="verificarPalindromo()">Verificar Palindromo</button>
+    <p id="resultado">resultado</p>
+    <script>
+        function verificarPalindromo() {
+            const texto = document.getElementById('cadenaTexto').value;
+            const textoLimpio = texto.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const textoReverso = textoLimpio.split('').reverse().join('');
+            const esPalindromo = textoLimpio === textoReverso;
+            document.getElementById('resultado').innerText = esPalindromo ? 'Es un palindromo' : 'No es un palíndromo';
+        }
+    </script>
+</body>
+</html>

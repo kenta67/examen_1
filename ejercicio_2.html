@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 12</title>
+    <style>
+        body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px;
+        }
+        
+        h1, h2 {
+            text-align: center;
+        }
+        
+        button, input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+        
+        #mensajeFormulario {
+            margin-top: 15px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>ejercicio2</h1>
+    <button onclick="window.location.href='index.html'">Volver al menú</button>
+    
+    <form id="formularioValidacion">
+        <input type="text" id="nombre" placeholder="Nombre">
+        <input type="text" id="apellidoPaterno" placeholder="Apellido Paterno">
+        <input type="text" id="apellidoMaterno" placeholder="Apellido Materno">
+        <input type="text" id="direccion" placeholder="Dirección">
+        <input type="number" id="edad" placeholder="Edad" min="1" max="120">
+        <input type="date" id="fechaNacimiento">
+        <select id="sexo">
+            <option value="">Seleccione sexo</option>
+            <option value="M">Masculino</option>
+            <option value="F">Femenino</option>
+            <option value="O">Otro</option>
+        </select>
+        <input type="email" id="correoElectronico" placeholder="Email">
+        <input type="tel" id="telefono" placeholder="Teléfono">
+        <input type="text" id="ciudad" placeholder="Ciudad">
+        <button type="button" onclick="validarFormulario()">Validar</button>
+    </form>
+    <div id="mensajeFormulario"></div>
+
+    <script>
+        function validarFormulario() {
+
+            document.getElementById('mensajeFormulario').textContent = '';
+
+            let esValido = true;
+
+            const campos = ['nombre', 'apellidoPaterno', 'apellidoMaterno', 'direccion', 'edad', 'fechaNacimiento', 'sexo', 'correoElectronico', 'telefono', 'ciudad'];
+
+            campos.forEach(campo => {
+                const elemento = document.getElementById(campo);
+                if (!elemento.value.trim()) {
+                    esValido = false;
+                    elemento.style.borderColor = 'red';
+                } else {
+                    elemento.style.borderColor = '';
+                }
+            });
+
+            if (esValido) {
+                document.getElementById('mensajeFormulario').textContent = '¡Formulario válido! Todos los campos han sido completados correctamente.';
+                document.getElementById('mensajeFormulario').style.color = 'green';
+            } else {
+                document.getElementById('mensajeFormulario').textContent = 'Por favor, complete todos los campos obligatorios correctamente.';
+                document.getElementById('mensajeFormulario').style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>
